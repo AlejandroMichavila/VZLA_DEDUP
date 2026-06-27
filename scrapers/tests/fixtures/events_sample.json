@@ -1,0 +1,14 @@
+{
+  "events": [
+    {
+      "event_type": "earthquake",
+      "title": "Sismo sintético M 4.9",
+      "description": "Evento sísmico sintético para fixture de parser.",
+      "country": "Venezuela",
+      "state": "Aragua",
+      "city": "Maracay",
+      "location": "Cerca de Maracay, Venezuela",
+      "occurred_at": "2026-06-27T12:00:00Z"
+    }
+  ]
+}

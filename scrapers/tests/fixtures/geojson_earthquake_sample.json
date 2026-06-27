@@ -1,0 +1,19 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 4.9,
+        "place": "10 km N of Ciudad Sintética, Venezuela",
+        "time": 1782512171931,
+        "code": "synthetic001",
+        "title": "M 4.9 - 10 km N of Ciudad Sintética, Venezuela"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-67.1, 10.2, 12]
+      }
+    }
+  ]
+}

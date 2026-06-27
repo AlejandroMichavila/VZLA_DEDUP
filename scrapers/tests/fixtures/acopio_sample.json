@@ -1,0 +1,13 @@
+{
+  "acopio": [
+    {
+      "name": "Centro Solidario Norte",
+      "state": "Miranda",
+      "city": "Guarenas",
+      "address_area": "Zona norte, punto comunitario",
+      "needs": ["agua", "alimentos", "medicinas"],
+      "schedule": "08:00-18:00",
+      "status": "active"
+    }
+  ]
+}

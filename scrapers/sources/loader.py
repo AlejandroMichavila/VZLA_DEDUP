@@ -9,6 +9,7 @@ from scrapers.validators.source_validator import validate_sources_config
 def load_sources(config_path: Path) -> tuple[dict, list[SourceConfig]]:
     payload = validate_sources_config(config_path)
     project = payload.get("project", {})
+    project["dedup"] = payload.get("dedup", {})
     sources: list[SourceConfig] = []
 
     for source in payload["sources"]:
@@ -22,6 +23,7 @@ def load_sources(config_path: Path) -> tuple[dict, list[SourceConfig]]:
                 url=source["url"],
                 refresh_minutes=int(source["refresh_minutes"]),
                 parser=source.get("parser", "auto"),
+                entity_types=source.get("entity_types", []) or [],
                 required_keywords=source.get("required_keywords", []) or [],
                 notes=source.get("notes"),
             )

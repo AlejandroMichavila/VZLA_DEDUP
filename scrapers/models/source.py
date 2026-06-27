@@ -13,5 +13,6 @@ class SourceConfig:
     url: str
     refresh_minutes: int
     parser: str = "auto"
+    entity_types: list[str] = field(default_factory=list)
     required_keywords: list[str] = field(default_factory=list)
     notes: str | None = None

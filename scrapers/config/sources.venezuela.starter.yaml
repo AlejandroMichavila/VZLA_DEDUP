@@ -3,6 +3,12 @@ project:
   default_country: Venezuela
   output_mode: sanitized_jsonl
 
+dedup:
+  person:
+    probable_duplicate_threshold: 0.86
+    strong_duplicate_threshold: 0.93
+    require_human_review: true
+
 # Starter config.
 # Recomendación: revisar legalidad, robots.txt, tasa de consulta y autorización antes de activar nuevas fuentes.
 sources:
@@ -13,6 +19,8 @@ sources:
     trust_tier: A
     url: "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-06-24&endtime=2026-06-30&minmagnitude=4&latitude=10.5&longitude=-66.9&maxradiuskm=800"
     refresh_minutes: 30
+    entity_types:
+      - event
     parser: geojson_earthquake
     required_keywords:
       - Venezuela
@@ -25,6 +33,8 @@ sources:
     trust_tier: A
     url: "https://api.reliefweb.int/v2/reports?appname=REQUEST_APPROVED_APPNAME&query[value]=Venezuela%20earthquake&limit=10&preset=latest"
     refresh_minutes: 30
+    entity_types:
+      - event
     parser: reliefweb_reports
     required_keywords:
       - Venezuela
@@ -38,6 +48,8 @@ sources:
     trust_tier: A
     url: "https://www.gdacs.org/xml/rss.xml"
     refresh_minutes: 30
+    entity_types:
+      - event
     parser: rss
     required_keywords:
       - Venezuela
@@ -50,6 +62,8 @@ sources:
     trust_tier: A
     url: "https://mapping.emergency.copernicus.eu/activations/EMSR884/"
     refresh_minutes: 60
+    entity_types:
+      - event
     parser: html
     required_keywords:
       - Venezuela

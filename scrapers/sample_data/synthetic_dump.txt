@@ -2,5 +2,5 @@ Reporte sintético para pruebas del pipeline.
 
 Luego del terremoto en Venezuela, vecinos de Zona A indican que se necesita agua potable y alimentos.
 También se reporta una vía bloqueada cerca del sector central.
-Una persona publicó un teléfono de contacto ficticio +58 412 123 4567 y una cédula ficticia V-12345678.
-Estos datos deben quedar redactados antes de exportar claims.
+Una persona indicó que había datos de contacto en el reporte original.
+Estos datos no deben guardarse en claro antes de exportar claims.

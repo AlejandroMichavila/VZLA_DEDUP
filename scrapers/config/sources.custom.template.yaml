@@ -3,6 +3,12 @@ project:
   default_country: Venezuela
   output_mode: sanitized_jsonl
 
+dedup:
+  person:
+    probable_duplicate_threshold: 0.86
+    strong_duplicate_threshold: 0.93
+    require_human_review: true
+
 sources:
   - id: ejemplo_pagina_html
     name: Página HTML de ejemplo
@@ -11,7 +17,9 @@ sources:
     trust_tier: C
     url: "https://example.org/reemplazar"
     refresh_minutes: 30
-    parser: html
+    entity_types:
+      - event
+    parser: generic_text_parser
     required_keywords:
       - terremoto
       - Venezuela
@@ -23,7 +31,9 @@ sources:
     trust_tier: B
     url: "https://example.org/api/reemplazar"
     refresh_minutes: 30
-    parser: json_generic
+    entity_types:
+      - event
+    parser: event_parser
     required_keywords:
       - emergencia
 
@@ -34,6 +44,8 @@ sources:
     trust_tier: D
     url: "/ruta/externa/no-commit/dump.txt"
     refresh_minutes: 60
-    parser: text
+    entity_types:
+      - event
+    parser: generic_text_parser
     required_keywords:
       - ayuda

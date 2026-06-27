@@ -1,0 +1,41 @@
+{
+  "persons": [
+    {
+      "name": "Ana Valentina Rios",
+      "age": 29,
+      "status": "missing",
+      "state": "Miranda",
+      "city": "Guarenas",
+      "note": "Synthetic missing person fixture; no real-world identifiers."
+    },
+    {
+      "name": "Ana V. Rios",
+      "age": 30,
+      "status": "missing",
+      "state": "Miranda",
+      "city": "Guarenas",
+      "note": "Synthetic probable duplicate with name variation."
+    },
+    {
+      "name": "Bruno Elias Montes",
+      "age": 41,
+      "status": "found",
+      "state": "Carabobo",
+      "city": "Valencia"
+    },
+    {
+      "name": "Clara Isabel Navas",
+      "age_range": "adult",
+      "status": "injured",
+      "state": "Aragua",
+      "city": "Maracay"
+    },
+    {
+      "name": "Diego Tomas Lira",
+      "age_range": "adult",
+      "status": "deceased",
+      "state": "Lara",
+      "city": "Barquisimeto"
+    }
+  ]
+}

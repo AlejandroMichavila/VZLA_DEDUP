@@ -3,6 +3,24 @@ scrapers/
 README.md
 __init__.py
 cli.py
+adapters/
+  __init__.py
+  api_json.py
+  base.py
+  html_dynamic.py
+  html_static.py
+  manual_file.py
+  pdf_manual.py
+  registry.py
+  rss.py
+cleaners/
+  __init__.py
+  acopio_dedup.py
+  event_dedup.py
+  normalization.py
+  person_dedup.py
+  pii.py
+  validation.py
 config/
   claim_types.json
   sources.custom.template.yaml
@@ -12,6 +30,9 @@ dedup/
   __init__.py
   deduplicator.py
   fingerprint.py
+exporters/
+  __init__.py
+  jsonl_exporter.py
 extractors/
   __init__.py
   claim_extractor.py
@@ -25,10 +46,16 @@ fetchers/
   local_file.py
 models/
   __init__.py
+  acopio_center.py
   claim.py
   document.py
+  event.py
+  person.py
+  person_note.py
+  photo.py
   pipeline_result.py
   source.py
+  source_record.py
 normalizers/
   __init__.py
   location.py
@@ -36,9 +63,19 @@ normalizers/
 outputs/
   __init__.py
   jsonl_writer.py
+parsers/
+  __init__.py
+  acopio_parser.py
+  base.py
+  event_parser.py
+  generic_text_parser.py
+  geojson_earthquake.py
+  person_parser.py
+  registry.py
 pipelines/
   __init__.py
   run_pipeline.py
+  scraping_pipeline.py
 requirements.txt
 runtime_output/
   .gitkeep
@@ -59,10 +96,27 @@ security/
   SOURCE_POLICY.md
 sources/
   __init__.py
+  dedup.py
   loader.py
+  pipeline.py
 tests/
+  conftest.py
+  fixtures/
+    acopio_sample.json
+    events_sample.json
+    geojson_earthquake_sample.json
+    persons_sample.json
+  test_acopio_parser.py
+  test_api_json_adapter.py
   test_config.py
+  test_event_parser.py
+  test_export_streams.py
   test_fingerprint.py
+  test_no_pii_in_outputs.py
+  test_person_dedup.py
+  test_person_fuzzy_dedup.py
+  test_person_parser.py
+  test_pipeline_streams.py
   test_sanitizer.py
 validators/
   __init__.py

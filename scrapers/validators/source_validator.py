@@ -5,7 +5,8 @@ from pathlib import Path
 import yaml
 
 
-SUPPORTED_TYPES = {"html_static", "api_json", "rss", "manual_file"}
+SUPPORTED_TYPES = {"html_static", "html_dynamic", "api_json", "rss", "pdf_manual", "manual_file"}
+SUPPORTED_ENTITY_TYPES = {"person", "acopio", "event"}
 REQUIRED_SOURCE_FIELDS = {
     "id",
     "name",
@@ -39,5 +40,12 @@ def validate_sources_config(config_path: Path) -> dict:
 
         if source["trust_tier"] not in {"A", "B", "C", "D", "E"}:
             raise ValueError(f"source #{idx} usa trust_tier inválido: {source['trust_tier']}")
+
+        if "entity_types" in source:
+            if not isinstance(source["entity_types"], list):
+                raise ValueError(f"source #{idx} entity_types debe ser lista.")
+            unknown = set(source["entity_types"]) - SUPPORTED_ENTITY_TYPES
+            if unknown:
+                raise ValueError(f"source #{idx} entity_types inválidos: {sorted(unknown)}")
 
     return payload
